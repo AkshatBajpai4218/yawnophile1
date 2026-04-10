@@ -1,0 +1,140 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer components {
+  .tree-container {
+    @apply relative transition-all duration-300;
+  }
+
+  .tree-trunk {
+    @apply w-2 h-16 bg-wood-700 rounded-full mx-auto;
+  }
+
+  .tree-foliage {
+    @apply relative w-32 h-32 mx-auto;
+  }
+
+  .leaf-branch {
+    @apply absolute transition-all duration-300;
+  }
+
+  .task-card {
+    @apply bg-white dark:bg-wood-900 rounded-lg shadow-md hover:shadow-lg transition-all duration-300 p-4 border border-forest-200 dark:border-forest-800;
+  }
+
+  .task-card:hover {
+    @apply -translate-y-1 shadow-xl;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 bg-forest-600 hover:bg-forest-700 text-white rounded-lg transition-colors duration-200 font-medium;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 bg-gray-300 dark:bg-wood-700 hover:bg-gray-400 dark:hover:bg-wood-600 text-gray-800 dark:text-white rounded-lg transition-colors duration-200;
+  }
+
+  .btn-danger {
+    @apply px-4 py-2 bg-red-600 hover:bg-red-700 text-white rounded-lg transition-colors duration-200;
+  }
+
+  .input-field {
+    @apply w-full px-3 py-2 border border-forest-300 dark:border-forest-700 rounded-lg bg-white dark:bg-wood-800 text-gray-900 dark:text-white placeholder-gray-500 dark:placeholder-gray-400 focus:outline-none focus:ring-2 focus:ring-forest-500;
+  }
+
+  .badge {
+    @apply inline-block px-3 py-1 rounded-full text-sm font-medium;
+  }
+
+  .badge-priority-high {
+    @apply bg-red-100 dark:bg-red-900 text-red-800 dark:text-red-200;
+  }
+
+  .badge-priority-medium {
+    @apply bg-yellow-100 dark:bg-yellow-900 text-yellow-800 dark:text-yellow-200;
+  }
+
+  .badge-priority-low {
+    @apply bg-green-100 dark:bg-green-900 text-green-800 dark:text-green-200;
+  }
+
+  .badge-status {
+    @apply bg-blue-100 dark:bg-blue-900 text-blue-800 dark:text-blue-200;
+  }
+}
+
+/* Smooth scrolling */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  @apply bg-forest-50 dark:bg-wood-950 text-gray-900 dark:text-white transition-colors duration-300;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  @apply bg-forest-100 dark:bg-wood-800;
+}
+
+::-webkit-scrollbar-thumb {
+  @apply bg-forest-600 dark:bg-forest-700 rounded-full hover:bg-forest-700;
+}
+
+/* Tree Hanger Animations */
+@keyframes slideIn {
+  from {
+    opacity: 0;
+    transform: translate(calc(-50%), calc(-50%)) scale(0.8);
+  }
+  to {
+    opacity: 1;
+    transform: translate(calc(-50%), calc(-50%)) scale(1);
+  }
+}
+
+@keyframes sway1 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-8px) rotate(1deg);
+  }
+}
+
+@keyframes sway2 {
+  0%, 100% {
+    transform: translateY(0px) rotate(0deg);
+  }
+  50% {
+    transform: translateY(-10px) rotate(-1.5deg);
+  }
+}
+
+@keyframes drawLine {
+  from {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 1000;
+  }
+  to {
+    stroke-dasharray: 1000;
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes slideUp {
+  from {
+    opacity: 0;
+    transform: translateY(20px);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
